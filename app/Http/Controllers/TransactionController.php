@@ -112,4 +112,10 @@ class TransactionController extends Controller
         return redirect()->route('transactions.index')
             ->with('success', 'Data transaksi berhasil dihapus.');
     }
+    
+    public function receipt(Transaction $transaction)
+    {
+        $transaction->load(['customer', 'service', 'payment']);
+        return view('transactions.receipt', compact('transaction'));
+    }
 }
